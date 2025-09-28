@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview App Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .demo-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .code-block { background: #f5f5f5; padding: 10px; border-radius: 3px; font-family: monospace; }
+        .success { color: #52c41a; }
+        .warning { color: #faad14; }
+        .danger { color: #f5222d; }
+    </style>
+</head>
+<body>
+    <h1>🎯 AI-Powered Interview Assistant Demo Guide</h1>
+    
+    <div class="demo-section">
+        <h2>🚀 Getting Started</h2>
+        <p>Follow these steps to run the application:</p>
+        <div class="code-block">
+            1. Navigate to project directory: cd ai-interview-app<br>
+            2. Install dependencies: npm install<br>
+            3. Start development server: npm run dev<br>
+            4. Open browser: http://localhost:5173
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>👤 Interviewee Demo Flow</h2>
+        <h3>Step 1: Resume Upload</h3>
+        <ul>
+            <li>Click on the <strong>"Interviewee"</strong> tab</li>
+            <li>Drag & drop a PDF or DOCX resume file</li>
+            <li>System extracts name, email, phone automatically</li>
+            <li>If any fields are missing, fill them in the form</li>
+        </ul>
+
+        <h3>Step 2: Take Interview</h3>
+        <ul>
+            <li><span class="success">Easy Questions (20s)</span>: 2 basic JavaScript/React questions</li>
+            <li><span class="warning">Medium Questions (60s)</span>: 2 intermediate development questions</li>
+            <li><span class="danger">Hard Questions (120s)</span>: 2 system design questions</li>
+        </ul>
+
+        <h3>Step 3: Features to Try</h3>
+        <ul>
+            <li>🎯 <strong>Timer</strong>: Watch color changes (green → orange → red)</li>
+            <li>⏸️ <strong>Pause/Resume</strong>: Test session control</li>
+            <li>📊 <strong>Progress</strong>: Monitor question completion</li>
+            <li>💬 <strong>Chat</strong>: Interactive conversation flow</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>📊 Interviewer Demo Flow</h2>
+        <h3>Step 1: Access Dashboard</h3>
+        <ul>
+            <li>Click on the <strong>"Interviewer Dashboard"</strong> tab</li>
+            <li>View list of all candidates with scores</li>
+            <li>Use search and sort functionality</li>
+        </ul>
+
+        <h3>Step 2: Candidate Analysis</h3>
+        <ul>
+            <li>Click <strong>"View Details"</strong> on any completed candidate</li>
+            <li>Review interview statistics and timeline</li>
+            <li>Read AI-generated performance summary</li>
+            <li>Analyze answers by difficulty level</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>🔄 Persistence Demo</h2>
+        <h3>Test Session Restoration</h3>
+        <ol>
+            <li>Start an interview (upload resume, answer 1-2 questions)</li>
+            <li>Refresh the browser page</li>
+            <li>See the <strong>"Welcome Back"</strong> modal appear</li>
+            <li>Choose to resume or start over</li>
+            <li>Verify all data is preserved</li>
+        </ol>
+    </div>
+
+    <div class="demo-section">
+        <h2>🎨 UI Features to Explore</h2>
+        <ul>
+            <li><strong>Responsive Design</strong>: Resize browser window</li>
+            <li><strong>Color-Coded Timers</strong>: Green (safe) → Orange (warning) → Red (danger)</li>
+            <li><strong>Progress Indicators</strong>: Visual completion tracking</li>
+            <li><strong>Interactive Chat</strong>: Bot and user message styling</li>
+            <li><strong>Modal Interactions</strong>: Welcome back and candidate details</li>
+            <li><strong>Table Functions</strong>: Sort, search, and pagination</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>🧪 Test Scenarios</h2>
+        
+        <h3>Scenario 1: Complete Interview</h3>
+        <p>Upload a resume → Fill missing fields → Answer all 6 questions → View final score</p>
+
+        <h3>Scenario 2: Partial Interview + Resume</h3>
+        <p>Start interview → Answer 3 questions → Refresh page → Resume from Welcome Back modal</p>
+
+        <h3>Scenario 3: Multiple Candidates</h3>
+        <p>Complete several interviews → Switch to Interviewer tab → Compare candidates</p>
+
+        <h3>Scenario 4: Timer Stress Test</h3>
+        <p>Start question → Don't answer → Let timer reach 0 → Verify auto-submission</p>
+    </div>
+
+    <div class="demo-section">
+        <h2>📋 Sample Test Data</h2>
+        <p>If you don't have a resume handy, create a simple text file with:</p>
+        <div class="code-block">
+            John Doe<br>
+            john.doe@email.com<br>
+            (555) 123-4567<br>
+            <br>
+            Full Stack Developer<br>
+            5+ years experience with React, Node.js, and MongoDB.
+        </div>
+        <p>Save as PDF and upload to test resume parsing.</p>
+    </div>
+
+    <div class="demo-section">
+        <h2>🎯 Key Features Demonstrated</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px;">
+            <div>✅ Resume PDF/DOCX parsing</div>
+            <div>✅ Contact info extraction</div>
+            <div>✅ Timed interview questions</div>
+            <div>✅ Auto-answer submission</div>
+            <div>✅ Real-time scoring</div>
+            <div>✅ Progress tracking</div>
+            <div>✅ Session persistence</div>
+            <div>✅ Welcome back modal</div>
+            <div>✅ Candidate dashboard</div>
+            <div>✅ Interview analytics</div>
+            <div>✅ Search and filtering</div>
+            <div>✅ Responsive design</div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🏆 Success Indicators</h2>
+        <ul>
+            <li class="success">✓ Application loads without errors</li>
+            <li class="success">✓ Resume upload works properly</li>
+            <li class="success">✓ Timers count down correctly</li>
+            <li class="success">✓ Questions progress automatically</li>
+            <li class="success">✓ Final scores calculate accurately</li>
+            <li class="success">✓ Data persists across sessions</li>
+            <li class="success">✓ Both tabs display correctly</li>
+            <li class="success">✓ Candidate details show properly</li>
+        </ul>
+    </div>
+</body>
+</html>
