@@ -397,7 +397,7 @@ const InterviewerTab: React.FC = () => {
                   }}
                 >
                   <div style={{ fontSize: 12, color: '#666', marginBottom: 4 }}>
-                    <Tag size="small" color={message.type === 'user' ? 'blue' : 'green'}>
+                    <Tag color={message.type === 'user' ? 'blue' : 'green'}>
                       {message.type.toUpperCase()}
                     </Tag>
                     {new Date(message.timestamp).toLocaleTimeString()}

@@ -28,6 +28,12 @@ A comprehensive React application that conducts AI-powered technical interviews 
 
 ### 🚀 Advanced Features (Bonus)
 
+- **🧠 OpenAI Integration**: Real GPT-3.5-turbo evaluation with intelligent scoring
+- **🎯 Smart Answer Assessment**: Prevents gaming with strict evaluation (no more high scores for "hi")
+- **📝 Resume-Based Questions**: AI generates personalized questions from candidate's background
+- **📊 Detailed AI Feedback**: Comprehensive evaluation with strengths and improvement areas
+- **🔄 Intelligent Fallback**: Graceful degradation to mock AI if OpenAI unavailable
+
 - **⏸️ Pause/Resume**: Interview session management
 - **📈 Progress Tracking**: Visual indicators and real-time updates
 - **🔍 Advanced Search & Sort**: Filter candidates by multiple criteria
@@ -342,12 +348,31 @@ This project is part of an assignment submission and is available for educationa
    npm install
    ```
 
-3. **Start development server**:
+3. **Configure OpenAI (Optional but Recommended)**:
+   ```bash
+   # Copy the example environment file
+   cp .env.example .env
+   
+   # Edit .env and add your OpenAI API key
+   # VITE_OPENAI_API_KEY=your_openai_api_key_here
+   # VITE_USE_OPENAI=true
+   ```
+   
+   **To get an OpenAI API key**:
+   - Visit [OpenAI Platform](https://platform.openai.com/)
+   - Create an account or log in
+   - Navigate to API Keys section
+   - Generate a new API key
+   - Copy it to your `.env` file
+
+   **Note**: Without OpenAI setup, the app will use a sophisticated mock AI system that still provides good functionality.
+
+4. **Start development server**:
    ```bash
    npm run dev
    ```
 
-4. **Open browser** and navigate to `http://localhost:5173`
+5. **Open browser** and navigate to `http://localhost:5173`
 
 ## 🎯 Usage Guide
 

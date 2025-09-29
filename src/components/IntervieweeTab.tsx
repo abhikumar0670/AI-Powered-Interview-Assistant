@@ -39,7 +39,7 @@ import { setResumeUploading, setError, clearError } from '../store/slices/uiSlic
 import { ResumeParser } from '../utils/resumeParser';
 import { InterviewManager } from '../utils/interviewManager';
 import { TimerUtils } from '../utils/timerUtils';
-import { AIService } from '../services/aiService';
+import { AIService, aiService } from '../services/aiService';
 import type { ResumeData } from '../types';
 
 const { Title, Text, Paragraph } = Typography;
@@ -244,7 +244,7 @@ const IntervieweeTab: React.FC<IntervieweeTabProps> = () => {
     message.success('Interview started! Answer the questions within the time limit.');
   };
 
-  const handleSubmitAnswer = useCallback(() => {
+  const handleSubmitAnswer = useCallback(async () => {
     console.log('=== handleSubmitAnswer called ===', {
       hasSession: !!currentSession,
       sessionStatus: currentSession?.status,
@@ -305,11 +305,40 @@ const IntervieweeTab: React.FC<IntervieweeTabProps> = () => {
       timeSpent,
     }));
 
-    // Score the answer
-    const score = AIService.scoreAnswer(currentQuestion, answerToSubmit);
+    // Intelligent AI evaluation of the answer
+    let finalScore = 0;
+    try {
+      console.log('🤖 Starting intelligent evaluation for answer:', answerToSubmit);
+      
+      // Get the active candidate for resume context
+      const activeCandidate = candidates.find(c => c.id === currentSession.candidateId);
+      
+      const evaluation = await aiService.evaluateAnswerIntelligently(
+        currentQuestion.question,
+        answerToSubmit,
+        currentQuestion.difficulty,
+        activeCandidate?.resumeText
+      );
+
+      // Convert 0-100 score to 0-10 scale for compatibility
+      finalScore = Math.round((evaluation.score / 100) * 10);
+      
+      console.log('🤖 AI Evaluation complete:', {
+        originalScore: evaluation.score,
+        normalizedScore: finalScore,
+        feedback: evaluation.feedback
+      });
+
+    } catch (error) {
+      console.error('❌ AI evaluation failed, using fallback scoring:', error);
+      // Fallback to basic scoring if AI fails
+      finalScore = AIService.scoreAnswer(currentQuestion, answerToSubmit);
+    }
+
+    // Update question with score
     dispatch(updateCurrentQuestion({
       questionIndex: currentSession.currentQuestionIndex,
-      score,
+      score: finalScore,
     }));
 
     // Stop current timer
@@ -322,7 +351,7 @@ const IntervieweeTab: React.FC<IntervieweeTabProps> = () => {
       updatedQuestions[currentSession.currentQuestionIndex] = {
         ...currentQuestion,
         answer: answerToSubmit,
-        score,
+        score: finalScore, // Use the score from AI evaluation or fallback
         timeSpent,
       };
       
@@ -400,7 +429,7 @@ const IntervieweeTab: React.FC<IntervieweeTabProps> = () => {
     }
 
     setCurrentAnswer('');
-  }, [currentSession, currentAnswer, totalTime, timeRemaining, dispatch, candidates]);
+  }, [currentSession, currentAnswer, totalTime, timeRemaining, dispatch, candidates, aiService]);
 
   // Auto-submit when timer reaches 0
   useEffect(() => {
